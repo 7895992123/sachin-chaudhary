@@ -1,0 +1,17 @@
+{
+  "appId": "com.sure60gurukul.attendance",
+  "appName": "Sure 60 Gurukul",
+  "webDir": "dist",
+  "server": {
+    "androidScheme": "https",
+    "hostname": "localhost",
+    "allowNavigation": [
+      "fluid-surface-56t0w.firebaseapp.com",
+      "accounts.google.com",
+      "*.google.com",
+      "*.googleusercontent.com",
+      "gstatic.com",
+      "*.gstatic.com"
+    ]
+  }
+}

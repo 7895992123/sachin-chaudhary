@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Sure 60 Gurukul</string>
+    <string name="title_activity_main">Sure 60 Gurukul</string>
+    <string name="package_name">com.sure60gurukul.attendance</string>
+    <string name="custom_url_scheme">com.sure60gurukul.attendance</string>
+</resources>

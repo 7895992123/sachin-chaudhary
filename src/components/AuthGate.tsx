@@ -1,26 +1,66 @@
-import { useState } from 'react';
-import { signInWithPopup } from 'firebase/auth';
+import { useEffect, useState } from 'react';
+import { getRedirectResult, signInWithPopup, signInWithRedirect } from 'firebase/auth';
 import { auth, googleProvider } from '../lib/firebase';
 import { GurukulLogo } from './GurukulLogo';
+
+function isCapacitorNative(): boolean {
+  if (typeof window === 'undefined') return false;
+  const cap = (window as unknown as { Capacitor?: { isNativePlatform?: () => boolean } }).Capacitor;
+  return Boolean(cap?.isNativePlatform?.());
+}
 
 export function AuthGate() {
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
+  useEffect(() => {
+    let active = true;
+    getRedirectResult(auth).catch((err: unknown) => {
+      if (!active) return;
+      const code =
+        typeof err === 'object' && err !== null && 'code' in err
+          ? String((err as { code?: unknown }).code)
+          : '';
+      if (code && code !== 'auth/popup-closed-by-user' && code !== 'auth/cancelled-popup-request') {
+        const msg = err instanceof Error ? err.message : 'Unable to complete Google sign-in.';
+        setError(msg);
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
   async function handleGoogleSignIn() {
     setLoading(true);
     setError(null);
     try {
+      if (isCapacitorNative()) {
+        await signInWithRedirect(auth, googleProvider);
+        return;
+      }
       await signInWithPopup(auth, googleProvider);
     } catch (err: unknown) {
       const code =
         typeof err === 'object' && err !== null && 'code' in err
           ? String((err as { code?: unknown }).code)
           : '';
-      if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
+      if (
+        code === 'auth/popup-blocked' ||
+        code === 'auth/operation-not-supported-in-this-environment'
+      ) {
+        try {
+          await signInWithRedirect(auth, googleProvider);
+          return;
+        } catch (redirectErr: unknown) {
+          const msg =
+            redirectErr instanceof Error
+              ? redirectErr.message
+              : 'Unable to sign in with Google.';
+          setError(msg);
+        }
+      } else if (code === 'auth/popup-closed-by-user' || code === 'auth/cancelled-popup-request') {
         setError('Sign-in was cancelled. Click the button below when ready to sign in.');
-      } else if (code === 'auth/popup-blocked') {
-        setError('Pop-up was blocked by your browser. Please allow pop-ups for this site and try again.');
       } else if (code === 'auth/network-request-failed') {
         setError('Network error while signing in. Please check your internet connection.');
       } else {
