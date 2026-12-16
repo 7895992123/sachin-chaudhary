@@ -1,0 +1,345 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mark Attendance — Sure 60 Gurukul</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="2cad24fc27ce9ebd===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-orange': '#EA580C',
+        'on-accent-orange': '#212121',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'light-primary': '#0F294A',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#D5E3FF',
+        'light-on-primary-container': '#001B3B',
+        'light-secondary': '#9D4300',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFDBCA',
+        'light-on-secondary-container': '#341100',
+        'light-tertiary': '#006E2D',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#C5FFC8',
+        'light-on-tertiary-container': '#002109',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#410002',
+        'light-background': '#F7F9FB',
+        'light-on-background': '#191C1E',
+        'light-surface': '#F7F9FB',
+        'light-on-surface': '#191C1E',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F2F4F6',
+        'light-surface-container': '#ECEEF0',
+        'light-surface-container-high': '#E6E8EA',
+        'light-surface-container-highest': '#E0E3E5',
+        'light-surface-variant': '#E0E2EB',
+        'light-on-surface-variant': '#44474E',
+        'light-outline': '#74777F',
+        'light-outline-variant': '#C4C6CF',
+        'light-inverse-surface': '#2D3133',
+        'light-inverse-on-surface': '#EFF1F3',
+        'light-inverse-primary': '#B0C8F1',
+        'dark-primary': '#B0C8F1',
+        'dark-on-primary': '#183152',
+        'dark-primary-container': '#0F294A',
+        'dark-on-primary-container': '#D5E3FF',
+        'dark-secondary': '#FFB690',
+        'dark-on-secondary': '#552100',
+        'dark-secondary-container': '#783200',
+        'dark-on-secondary-container': '#FFDBCA',
+        'dark-tertiary': '#62DF7D',
+        'dark-on-tertiary': '#003914',
+        'dark-tertiary-container': '#005320',
+        'dark-on-tertiary-container': '#C5FFC8',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#101415',
+        'dark-on-background': '#E0E3E5',
+        'dark-surface': '#101415',
+        'dark-on-surface': '#E0E3E5',
+        'dark-surface-container-lowest': '#0B0F10',
+        'dark-surface-container-low': '#191C1E',
+        'dark-surface-container': '#1D2022',
+        'dark-surface-container-high': '#272A2C',
+        'dark-surface-container-highest': '#323537',
+        'dark-surface-variant': '#44474E',
+        'dark-on-surface-variant': '#C4C6CF',
+        'dark-outline': '#8E9199',
+        'dark-outline-variant': '#44474E',
+        'dark-inverse-surface': '#E0E3E5',
+        'dark-inverse-on-surface': '#2D3133',
+        'dark-inverse-primary': '#485F83',
+      },
+      borderRadius: {
+        'sm': '6px',
+        'DEFAULT': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '12px',
+        'gutter-lg': '16px',
+        'gutter-xl': '24px',
+        'section': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Fredoka"', 'sans-serif'],
+        'headline': ['"Fredoka"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Source Sans 3"', 'sans-serif'],
+        'label': ['"Source Sans 3"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-md': ['36px', { lineHeight: '42px', letterSpacing: '-0.5px', fontWeight: '600' }],
+        'display-md-mobile': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-lg': ['24px', { lineHeight: '30px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&amp;family=Source+Sans+3:wght@400;600;700&amp;family=Source+Code+Pro:wght@500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block; width: 1em; height: 1em; line-height: 1 !important;
+      box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col max-w-md mx-auto bg-light-surface relative">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-20 bg-light-primary text-light-on-primary px-page-margin py-gutter-md flex items-center justify-between gap-gutter-md shadow-sm">
+      <div class="flex items-center gap-gutter-md min-w-0">
+        <div class="h-10 px-1.5 rounded-md bg-light-surface-container-lowest flex-shrink-0 flex items-center justify-center overflow-hidden">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrBbr_ohG1gKUhgPZwndJErwV8P_xmT38wyEUYssE0553JnQoUffINUsvfyydKD5ko1xA5OEUckNSmTuz0C8p4zLcppGYDIkfje9WsV-RJdRB8cwzQUSncDFQy_ET7z5UNOddc0y_9-32GbHGq8B3UTy6bxrw3F2nuSbdZwm_ODty0xhyo0Gvfaby0FNAUa1ZPWZhTKhKVCb6U7sxUf8m8AhwNyui33urVQMEyt9G6nldZwxNTv0WXmrCdY" alt="Sure 60 Gurukul Logo" class="h-8 w-auto object-contain" data-stitch-original-src="8abfefc127d92e1c===../../uploads/screenshot-2026-12-16-004643-aa74af.png">
+        </div>
+        <div class="min-w-0">
+          <h1 class="font-headline text-title-lg text-light-on-primary leading-tight" data-design-text-token="title-lg">Sure 60 Gurukul</h1>
+          <p class="text-label-md text-light-primary-container" data-design-text-token="label-md">Face Recognition Attendance</p>
+        </div>
+      </div>
+      <div class="flex flex-col items-end flex-shrink-0">
+        <span class="text-label-md text-light-on-primary tabular-nums" data-design-text-token="label-md">Wed, 16 Dec 2026</span>
+        <span class="inline-flex items-center gap-1 text-label-md text-light-primary-container" data-design-text-token="label-md">
+          <span class="w-2 h-2 rounded-full bg-success inline-block" aria-hidden="true"></span>
+          System Ready
+        </span>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-28 flex flex-col gap-gutter-lg">
+
+      <!-- Camera Viewfinder -->
+      <section aria-label="Live camera viewfinder" class="relative w-full rounded-xl overflow-hidden bg-light-inverse-surface border border-light-outline-variant shadow-sm">
+        <div class="relative h-[320px] w-full bg-light-inverse-surface flex items-center justify-center">
+          <!-- Clean live camera feed background without dummy person -->
+          <div class="absolute inset-0 bg-light-inverse-surface flex flex-col items-center justify-center opacity-30 pointer-events-none">
+            <span class="material-symbols-outlined text-[64px] text-light-inverse-on-surface">videocam</span>
+          </div>
+
+          <!-- Top Viewfinder Status -->
+          <div class="absolute top-3 inset-x-3 flex items-center justify-between">
+            <span class="inline-flex items-center gap-1.5 px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/95 text-light-primary border border-light-outline-variant text-label-md">
+              <span data-component-id="badge-dot" data-component-type="badge" data-component-variant="dot" class="inline-block w-2 h-2 rounded-full bg-success"></span>
+              <span data-design-text-token="label-md">Live Camera</span>
+            </span>
+            <button type="button" aria-label="Switch camera" class="inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface-container-lowest/90 text-light-primary hover:bg-light-surface-container-lowest transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-[20px]">cameraswitch</span>
+            </button>
+          </div>
+
+          <!-- Centered Facial Scanning Frame Overlay -->
+          <div class="absolute inset-0 flex items-center justify-center pointer-events-none">
+            <div class="relative w-48 h-56 flex items-center justify-center">
+              <!-- Circular face guide -->
+              <div class="w-40 h-48 rounded-full border-2 border-dashed border-white/75"></div>
+              <!-- Corner brackets -->
+              <span class="absolute top-0 left-0 w-7 h-7 border-t-4 border-l-4 border-accent-orange rounded-tl-lg"></span>
+              <span class="absolute top-0 right-0 w-7 h-7 border-t-4 border-r-4 border-accent-orange rounded-tr-lg"></span>
+              <span class="absolute bottom-0 left-0 w-7 h-7 border-b-4 border-l-4 border-accent-orange rounded-bl-lg"></span>
+              <span class="absolute bottom-0 right-0 w-7 h-7 border-b-4 border-r-4 border-accent-orange rounded-br-lg"></span>
+            </div>
+          </div>
+
+          <!-- Bottom Viewfinder Guidance -->
+          <div class="absolute bottom-3 inset-x-3 flex justify-center">
+            <span class="px-gutter-md py-gutter-xs rounded-full bg-light-surface-container-lowest/90 text-light-on-surface text-label-md" data-design-text-token="label-md">
+              Align student face inside the frame
+            </span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Primary Capture Action -->
+      <button id="capture-scan-btn" data-component-id="button-accent" data-component-type="button" data-component-variant="primary" type="button" class="w-full inline-flex items-center justify-center gap-gutter-sm min-h-[52px] px-gutter-xl py-gutter-md rounded-full bg-accent-orange text-on-accent-orange font-body text-title-md shadow-sm transition-colors duration-state-change ease-state-change hover:opacity-95 active:scale-[0.98]">
+        <span class="material-symbols-outlined text-[24px]" aria-hidden="true">face_retouching_natural</span>
+        <span data-design-text-token="title-md">Capture &amp; Scan Face</span>
+      </button>
+
+      <!-- Scan Result State Switcher + Verification Cards -->
+      <section aria-label="Verification result" class="flex flex-col gap-gutter-md">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 class="font-headline text-title-md text-light-primary" data-design-text-token="title-md">Scan Result</h2>
+          <div class="inline-flex rounded-full bg-light-surface-container p-1 border border-light-outline-variant" role="group" aria-label="Preview scan outcome">
+            <button id="btn-show-match" type="button" class="px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary text-label-md transition-colors duration-state-change">
+              Match Found
+            </button>
+            <button id="btn-show-nomatch" type="button" class="px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant text-label-md transition-colors duration-state-change">
+              No Match
+            </button>
+          </div>
+        </div>
+
+        <!-- Success State Confirmation Card (Template / Ready) -->
+        <article id="card-match-success" data-component-id="card-status-success" data-component-type="card" data-component-variant="filled" class="w-full p-gutter-lg rounded-lg bg-success-container border border-success text-on-success-container shadow-sm flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-success text-on-success">
+              <span class="material-symbols-outlined text-[16px]" aria-hidden="true">check_circle</span>
+              <span data-design-text-token="label-md" class="text-label-md tabular-nums">Marked Present (—)</span>
+            </span>
+          </div>
+
+          <div class="flex items-center gap-gutter-md">
+            <div class="w-16 h-16 rounded-full bg-light-surface-container-lowest border-2 border-success flex items-center justify-center flex-shrink-0 text-success">
+              <span class="material-symbols-outlined text-[32px]" aria-hidden="true">person</span>
+            </div>
+            <div class="min-w-0 flex-1 flex flex-col gap-0.5">
+              <h3 class="font-headline text-title-lg text-on-success-container" data-design-text-token="title-lg">Student Name</h3>
+              <p class="font-mono text-mono-md text-on-success-container tabular-nums" data-design-text-token="mono-md">Roll No: —</p>
+              <p class="text-body-md text-on-success-container" data-design-text-token="body-md">Batch: —</p>
+            </div>
+          </div>
+        </article>
+
+        <!-- No Match State Alert Card -->
+        <article id="card-no-match" data-component-id="card-action" data-component-type="card" data-component-variant="action" hidden class="w-full p-gutter-lg rounded-lg bg-light-error-container border border-light-error text-light-on-error-container shadow-sm flex flex-col gap-gutter-md">
+          <header class="flex items-start gap-gutter-md">
+            <div class="w-11 h-11 rounded-full bg-warning-container text-on-warning-container flex items-center justify-center flex-shrink-0">
+              <span class="material-symbols-outlined text-[24px]">person_alert</span>
+            </div>
+            <div class="flex-1 min-w-0">
+              <h3 class="font-headline text-title-lg text-light-on-error-container" data-design-text-token="title-lg">No Data Match Found</h3>
+              <p class="text-body-md text-light-on-error-container" data-design-text-token="body-md">
+                Captured face does not match any registered student in the Sure 60 Gurukul database.
+              </p>
+            </div>
+          </header>
+          <footer class="flex items-center justify-between gap-gutter-sm pt-gutter-xs">
+            <button id="btn-retry-scan" type="button" class="inline-flex items-center justify-center min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-light-surface-container-lowest border border-light-outline-variant text-light-on-surface text-label-lg">
+              <span data-design-text-token="label-lg">Scan Again</span>
+            </button>
+            <a href="../add-student/AddStudent.html" class="inline-flex items-center justify-center gap-gutter-xs min-h-[44px] px-gutter-lg py-gutter-sm rounded-full bg-accent-orange text-on-accent-orange text-label-lg shadow-sm">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">person_add</span>
+              <span data-design-text-token="label-lg">Register New Student</span>
+            </a>
+          </footer>
+        </article>
+      </section>
+
+    </main>
+
+    <!-- Bottom Navigation Bar (Shared Shell) -->
+    <nav data-component-id="tabs-with-icon" data-component-type="tabs" data-component-variant="with-icon" aria-label="Primary navigation" class="fixed bottom-0 inset-x-0 max-w-md mx-auto z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-sm py-gutter-xs">
+      <div class="grid grid-cols-3 gap-gutter-xs">
+        <a href="../mark-attendance/MarkAttendance.html" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded-md bg-light-primary-container text-light-on-primary-container">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true" style="font-variation-settings: &#39;FILL&#39; 1;">face_retouching_natural</span>
+          <span data-design-text-token="label-md" class="text-label-md">Mark Attendance</span>
+        </a>
+        <a href="../add-student/AddStudent.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">person_add</span>
+          <span data-design-text-token="label-md" class="text-label-md">Add Student</span>
+        </a>
+        <a href="../student-reports/StudentReports.html" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-sm px-gutter-xs rounded-md text-light-on-surface-variant hover:bg-light-surface-container-low transition-colors duration-state-change">
+          <span class="material-symbols-outlined text-[22px]" aria-hidden="true">analytics</span>
+          <span data-design-text-token="label-md" class="text-label-md">Student Reports</span>
+        </a>
+      </div>
+    </nav>
+
+  </div>
+
+  <script>
+    (function () {
+      const btnMatch = document.getElementById('btn-show-match');
+      const btnNoMatch = document.getElementById('btn-show-nomatch');
+      const cardMatch = document.getElementById('card-match-success');
+      const cardNoMatch = document.getElementById('card-no-match');
+      const captureBtn = document.getElementById('capture-scan-btn');
+      const retryBtn = document.getElementById('btn-retry-scan');
+      let showingMatch = true;
+
+      function setMode(match) {
+        showingMatch = match;
+        if (match) {
+          cardMatch.hidden = false;
+          cardNoMatch.hidden = true;
+          btnMatch.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-primary text-light-on-primary text-label-md transition-colors duration-state-change';
+          btnNoMatch.className = 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant text-label-md transition-colors duration-state-change';
+        } else {
+          cardMatch.hidden = true;
+          cardNoMatch.hidden = false;
+          btnNoMatch.className = 'px-gutter-md py-gutter-xs rounded-full bg-light-error text-light-on-error text-label-md transition-colors duration-state-change';
+          btnMatch.className = 'px-gutter-md py-gutter-xs rounded-full text-light-on-surface-variant text-label-md transition-colors duration-state-change';
+        }
+      }
+
+      btnMatch.addEventListener('click', function () { setMode(true); });
+      btnNoMatch.addEventListener('click', function () { setMode(false); });
+      captureBtn.addEventListener('click', function () { setMode(!showingMatch); });
+      retryBtn.addEventListener('click', function () { setMode(true); });
+    })();
+  </script>
+
+
+</body></html>

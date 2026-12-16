@@ -1,0 +1,199 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Global Hardened Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerified() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerified() && (
+        request.auth.token.email == 'sachinchaudhary8888@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidOptionalPhone(data, key) {
+      return !(key in data) || (
+        data[key] is string &&
+        data[key].size() <= 24 &&
+        (data[key] == '' || data[key].matches('^[+]?[0-9 ()\\-]{7,24}$'))
+      );
+    }
+
+    // Validation Blueprint: Student
+    function isValidStudent(data) {
+      return data.keys().hasAll([
+        'ownerId',
+        'fullName',
+        'rollNumber',
+        'batch',
+        'photoDataUrl',
+        'faceDescriptor',
+        'active',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId',
+        'fullName',
+        'rollNumber',
+        'batch',
+        'studentPhone',
+        'parentPhone',
+        'photoDataUrl',
+        'faceDescriptor',
+        'active',
+        'createdAt',
+        'updatedAt'
+      ]) &&
+      data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+      (data.ownerId == request.auth.uid || isAdmin()) &&
+      data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 80 &&
+      data.rollNumber is string && data.rollNumber.size() >= 1 && data.rollNumber.size() <= 32 &&
+      data.rollNumber.matches('^[a-zA-Z0-9\\-_/]+$') &&
+      data.batch is string && data.batch.size() >= 1 && data.batch.size() <= 48 &&
+      isValidOptionalPhone(data, 'studentPhone') &&
+      isValidOptionalPhone(data, 'parentPhone') &&
+      data.photoDataUrl is string && data.photoDataUrl.size() >= 20 && data.photoDataUrl.size() <= 85000 &&
+      data.photoDataUrl.matches('^data:image/(jpeg|jpg|png|webp);base64,[A-Za-z0-9+/=]+$') &&
+      data.faceDescriptor is list &&
+      (
+        (data.faceDescriptor.size() == 0 && data.active == false) ||
+        (data.faceDescriptor.size() == 128 && data.faceDescriptor[0] is number)
+      ) &&
+      data.active is bool &&
+      data.createdAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    // Validation Blueprint: AttendanceRecord
+    function isValidAttendance(data) {
+      return data.keys().hasAll([
+        'ownerId',
+        'studentId',
+        'studentName',
+        'rollNumber',
+        'batch',
+        'dateKey',
+        'status',
+        'confidence',
+        'distance',
+        'markedAt',
+        'updatedAt'
+      ]) &&
+      data.keys().hasOnly([
+        'ownerId',
+        'studentId',
+        'studentName',
+        'rollNumber',
+        'batch',
+        'dateKey',
+        'status',
+        'confidence',
+        'distance',
+        'markedAt',
+        'updatedAt'
+      ]) &&
+      data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+      (data.ownerId == request.auth.uid || isAdmin()) &&
+      isValidId(data.studentId) &&
+      data.studentName is string && data.studentName.size() >= 2 && data.studentName.size() <= 80 &&
+      data.rollNumber is string && data.rollNumber.size() >= 1 && data.rollNumber.size() <= 32 &&
+      data.rollNumber.matches('^[a-zA-Z0-9\\-_/]+$') &&
+      data.batch is string && data.batch.size() >= 1 && data.batch.size() <= 48 &&
+      data.dateKey is string && data.dateKey.size() == 10 && data.dateKey.matches('^\\d{4}-\\d{2}-\\d{2}$') &&
+      data.status in ['present', 'late'] &&
+      data.confidence is number && data.confidence >= 0 && data.confidence <= 100 &&
+      data.distance is number && data.distance >= 0 && data.distance <= 2 &&
+      data.markedAt is timestamp &&
+      data.updatedAt is timestamp;
+    }
+
+    match /students/{studentId} {
+      allow get: if isVerified() && isValidId(studentId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(studentId) &&
+        isValidStudent(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time;
+      allow update: if isVerified() &&
+        isValidId(studentId) &&
+        isValidStudent(incoming()) &&
+        (existing().ownerId == request.auth.uid || isAdmin()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly([
+            'fullName',
+            'rollNumber',
+            'batch',
+            'studentPhone',
+            'parentPhone',
+            'photoDataUrl',
+            'faceDescriptor',
+            'active',
+            'updatedAt'
+          ]) ||
+          isAdmin()
+        );
+      allow delete: if isVerified() && isValidId(studentId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /attendance/{recordId} {
+      allow get: if isVerified() && isValidId(recordId) && (existing().ownerId == request.auth.uid || isAdmin());
+      allow list: if isVerified() && (resource.data.ownerId == request.auth.uid || isAdmin());
+      allow create: if isVerified() &&
+        isValidId(recordId) &&
+        isValidAttendance(incoming()) &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().markedAt == request.time &&
+        incoming().updatedAt == request.time &&
+        exists(/databases/$(database)/documents/students/$(incoming().studentId)) &&
+        get(/databases/$(database)/documents/students/$(incoming().studentId)).data.ownerId == incoming().ownerId;
+      allow update: if isVerified() &&
+        isValidId(recordId) &&
+        isValidAttendance(incoming()) &&
+        (existing().ownerId == request.auth.uid || isAdmin()) &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().studentId == existing().studentId &&
+        incoming().dateKey == existing().dateKey &&
+        incoming().markedAt == existing().markedAt &&
+        incoming().updatedAt == request.time &&
+        (
+          incoming().diff(existing()).affectedKeys().hasOnly(['status', 'updatedAt']) ||
+          isAdmin()
+        );
+      allow delete: if isVerified() && isValidId(recordId) && (existing().ownerId == request.auth.uid || isAdmin());
+    }
+
+    match /admins/{adminId} {
+      allow get: if isVerified() && isValidId(adminId) && (request.auth.uid == adminId || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+  }
+}

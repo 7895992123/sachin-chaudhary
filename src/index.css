@@ -1,0 +1,76 @@
+@import "tailwindcss";
+
+@theme {
+  --color-accent-orange: #EA580C;
+  --color-on-accent-orange: #212121;
+  --color-success: #15803D;
+  --color-on-success: #FFFFFF;
+  --color-success-container: #DCFCE7;
+  --color-on-success-container: #14532D;
+  --color-warning: #B45309;
+  --color-on-warning: #FFFFFF;
+  --color-warning-container: #FEF3C7;
+  --color-on-warning-container: #78350F;
+  --color-light-primary: #0F294A;
+  --color-light-on-primary: #FFFFFF;
+  --color-light-primary-container: #D5E3FF;
+  --color-light-on-primary-container: #001B3B;
+  --color-light-secondary: #9D4300;
+  --color-light-on-secondary: #FFFFFF;
+  --color-light-secondary-container: #FFDBCA;
+  --color-light-on-secondary-container: #341100;
+  --color-light-error: #BA1A1A;
+  --color-light-on-error: #FFFFFF;
+  --color-light-error-container: #FFDAD6;
+  --color-light-on-error-container: #410002;
+  --color-light-background: #F7F9FB;
+  --color-light-on-background: #191C1E;
+  --color-light-surface: #F7F9FB;
+  --color-light-on-surface: #191C1E;
+  --color-light-surface-container-lowest: #FFFFFF;
+  --color-light-surface-container-low: #F2F4F6;
+  --color-light-surface-container: #ECEEF0;
+  --color-light-surface-container-high: #E6E8EA;
+  --color-light-surface-container-highest: #E0E3E5;
+  --color-light-on-surface-variant: #44474E;
+  --color-light-outline: #74777F;
+  --color-light-outline-variant: #C4C6CF;
+  --color-light-inverse-surface: #2D3133;
+  --color-light-inverse-on-surface: #EFF1F3;
+
+  --font-display: "Fredoka", sans-serif;
+  --font-headline: "Fredoka", sans-serif;
+  --font-title: "Fredoka", sans-serif;
+  --font-body: "Source Sans 3", sans-serif;
+  --font-label: "Source Sans 3", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+  font-variation-settings: 'FILL' 0, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+.material-symbols-filled {
+  font-variation-settings: 'FILL' 1, 'wght' 500, 'GRAD' 0, 'opsz' 24;
+}
+
+html,
+body {
+  overflow-x: clip;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "entities": {
+    "Student": {
+      "title": "Student",
+      "description": "A registered student in the Sure 60 Gurukul database with a 128-dimensional facial recognition descriptor.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the staff member who registered this student.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "fullName": {
+          "type": "string",
+          "description": "Full name of the student.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "rollNumber": {
+          "type": "string",
+          "description": "Unique student roll number or enrollment code.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9\\-_/]+$"
+        },
+        "batch": {
+          "type": "string",
+          "description": "Gurukul batch or cohort name.",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "studentPhone": {
+          "type": "string",
+          "description": "Optional student contact phone number.",
+          "minLength": 0,
+          "maxLength": 24,
+          "pattern": "^[+]?[0-9 ()-]{0,24}$"
+        },
+        "parentPhone": {
+          "type": "string",
+          "description": "Parent or guardian phone number for WhatsApp and SMS attendance notifications.",
+          "minLength": 0,
+          "maxLength": 24,
+          "pattern": "^[+]?[0-9 ()-]{0,24}$"
+        },
+        "photoDataUrl": {
+          "type": "string",
+          "description": "Compressed JPEG thumbnail data URL of the student face.",
+          "minLength": 20,
+          "maxLength": 85000
+        },
+        "faceDescriptor": {
+          "type": "array",
+          "description": "128-dimensional normalized facial embedding vector extracted via FaceAPI, or empty array when imported from Excel/ERP pending face capture."
+        },
+        "active": {
+          "type": "boolean",
+          "description": "Whether the student is actively enrolled for attendance scanning."
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the student was registered."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "fullName",
+        "rollNumber",
+        "batch",
+        "photoDataUrl",
+        "faceDescriptor",
+        "active",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AttendanceRecord": {
+      "title": "AttendanceRecord",
+      "description": "A daily attendance check-in record verified via facial recognition.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the staff member running the terminal.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "studentId": {
+          "type": "string",
+          "description": "Document ID of the matched student in /students.",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "studentName": {
+          "type": "string",
+          "description": "Student full name at the time of check-in.",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "rollNumber": {
+          "type": "string",
+          "description": "Student roll number at the time of check-in.",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-zA-Z0-9\\-_/]+$"
+        },
+        "batch": {
+          "type": "string",
+          "description": "Student batch at the time of check-in.",
+          "minLength": 1,
+          "maxLength": 48
+        },
+        "dateKey": {
+          "type": "string",
+          "description": "Calendar date of attendance in YYYY-MM-DD format.",
+          "minLength": 10,
+          "maxLength": 10,
+          "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+        },
+        "status": {
+          "type": "string",
+          "description": "Attendance status for the session.",
+          "enum": ["present", "late"]
+        },
+        "confidence": {
+          "type": "number",
+          "description": "Facial match confidence percentage (0 to 100)."
+        },
+        "distance": {
+          "type": "number",
+          "description": "Euclidean distance between captured and reference face descriptors."
+        },
+        "markedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when attendance was recorded."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp of the last status update."
+        }
+      },
+      "required": [
+        "ownerId",
+        "studentId",
+        "studentName",
+        "rollNumber",
+        "batch",
+        "dateKey",
+        "status",
+        "confidence",
+        "distance",
+        "markedAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Admin role assignment document keyed by Firebase Auth UID.",
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/students/{studentId}": {
+      "schema": {
+        "$ref": "#/entities/Student"
+      },
+      "description": "Registered Sure 60 Gurukul students and their 128-d FaceAPI embeddings."
+    },
+    "/attendance/{recordId}": {
+      "schema": {
+        "$ref": "#/entities/AttendanceRecord"
+      },
+      "description": "Daily facial recognition attendance check-in records keyed by studentId_YYYY-MM-DD."
+    },
+    "/admins/{adminId}": {
+      "schema": {
+        "$ref": "#/entities/AdminUser"
+      },
+      "description": "Admin role lookup collection."
+    }
+  }
+}

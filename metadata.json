@@ -1,0 +1,6 @@
+{
+  "name": "Sure 60 Gurukul Attendance",
+  "description": "Face recognition attendance system for Sure 60 Gurukul with live camera scanning, student enrollment, and attendance reports.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
